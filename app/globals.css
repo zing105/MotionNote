@@ -14,3 +14,43 @@
 .scenes-page button,.scenes-page textarea{scroll-margin-top:125px}
 @media(max-width:760px){.common-nav:not(.common-nav--sidebar){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:761px){.sidebar{overflow-y:auto}.sidebar-menu{flex-shrink:0}}
+/* Shared navigation: keep the content reachable before opening the full index. */
+.gallery-navigation{max-width:1400px;margin:0 auto}
+.gallery-menu-toggle{display:none}
+.common-nav a{font-size:12px;word-break:keep-all}
+.common-nav a:focus-visible,.gallery-menu-toggle:focus-visible{outline:3px solid #315f42;outline-offset:2px}
+.app-shell .page-heading h1{letter-spacing:-.03em;text-wrap:balance;word-break:keep-all}
+.app-shell .page-heading p{font-size:14px;line-height:1.8;color:#52634f;max-width:70ch;word-break:keep-all}
+
+.app-shell .library-toolbar p,.app-shell .lab-intro p,.app-shell .lab-launch p{color:#52634f}
+.app-shell .library-tabs small,.app-shell .weight-label{color:#52634f}
+@media(max-width:760px){
+ .gallery-navigation{width:100%;position:relative}
+ .gallery-menu-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 16px;background:#e8eee1;color:#294b38;border:1px solid #bdcab4;border-radius:6px;font-size:14px;font-weight:600}
+ .gallery-navigation:not(.is-expanded) .common-nav{display:none}
+ .gallery-navigation.is-expanded .common-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:55vh;overflow:auto;overscroll-behavior:contain;scrollbar-color:#819774 #edf1e6;padding:8px;background:#f3f1eb}
+ .gallery-navigation .common-nav a,.sidebar .gallery-navigation .common-nav a{font-size:12px;padding:12px 8px;min-height:48px;text-align:left;justify-content:flex-start}
+ .app-shell .sidebar-label{display:none}
+ .app-shell .page-heading{margin-top:8px}
+ .app-shell .page-heading h1{font-size:clamp(28px,5vw,34px);line-height:1.4}
+ .app-shell .sidebar-menu>.nav-item{font-size:12px;min-height:44px;margin:6px 0 0}
+ .app-shell .lab-intro h2{letter-spacing:-.03em;word-break:keep-all}
+ .app-shell .library-toolbar{flex-wrap:wrap;font-size:12px}
+}
+/* Readable captions and controls at every gallery size. */
+.app-shell :is(.nav-item,.breadcrumb,.reduce-control,.reduce-control span,.library-toolbar a,.measurement,.lab-copy p,.lab-copy small,.lab-copy details,.basic-heading span,.results-line p,.card-content>p,.usage-note){color:#52634f}
+.app-shell :is(.topbar,.library-tabs small,.weight-label,.reduce-control,.reduce-control span,.measurement,.lab-copy>span,.lab-copy small,.basic-heading span,.filters button,.search input,.search kbd,.results-line p,.stage-number,.interactive-badge,.card-category,.tags span,.usage-note,.like-demo>span,.tabs-demo button,.tabs-demo [role=tabpanel],.setting strong,.setting span,.accordion summary,.stepper-demo>span,.stepper-demo>small,.save-button,.page-footer>span){font-size:11px}
+.app-shell .library-tabs small{display:block;margin-top:5px}
+.app-shell :is(.filters button,.search input,.search kbd,.stage-number,.card-category,.like-demo>span,.tabs-demo button,.stepper-demo>span,.stepper-demo>small){color:#52634f}
+.app-shell .filters button.selected{color:#fff}
+.app-shell .tabs-demo button[aria-selected=true]{color:#31543b}
+.app-shell .tabs-demo [role=tabpanel]{color:#52634f}
+.app-shell .canvas-caption{font-size:11px;letter-spacing:1px}
+.app-shell .card-content>p{font-size:13px;line-height:1.8}
+.app-shell :is(.filters button,.usage-note summary,.lab-actions button,.lab-copy>button){min-height:44px}
+.app-shell .results-line{gap:12px;flex-wrap:wrap}
+.app-shell :is(.lab-copy>span,.interactive-badge,.tags span,.setting>div>span,.page-footer>span){color:#52634f}
+.app-shell .search input::placeholder{color:#52634f;opacity:1}
+.app-shell :is(.lab-copy small,.results-line p){font-size:12px;line-height:1.8}
+
+.app-shell .lab-card .lab-copy small,.app-shell .content .results-line p{font-size:12px;line-height:1.8}

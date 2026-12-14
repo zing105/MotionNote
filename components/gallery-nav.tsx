@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useId, useState } from "react";
 
 const galleryLinks = [
+  { path: "/", title: "첫 화면" },
+  { path: "/design", title: "디자인 UI" },
   { path: "/contact-sheet", title: "한 장에서 세 장으로 · 인화지" },
   { path: "/print-separation", title: "겹쳐서 만드는 색 · 인쇄판" },
   { path: "/ripple-studio", title: "모션 조판실 · 시간 스크럽" },
@@ -16,7 +19,7 @@ const galleryLinks = [
   { path: "/paired-wheels", title: "손으로 보내는 오후 · 두 휠" },
   { path: "/preference-studio", title: "두 가지 온도 · A/B" },
   { path: "/personality-mark", title: "나의 선 · 성향 퀴즈" },
-  { path: "/", title: "라이브러리·기본 예시" },
+  { path: "/motion", title: "라이브러리·기본 예시" },
   { path: "/scenes", title: "장면 인터랙션" },
   { path: "/type", title: "3D 활자" },
   { path: "/type/jamo", title: "한글 자모 조립" },
@@ -39,18 +42,22 @@ const galleryLinks = [
 
 export default function GalleryNav({ sidebar = false, homeActive = true, onHome }: { sidebar?: boolean; homeActive?: boolean; onHome?: () => void }) {
   const pathname = usePathname();
-  return <nav className={`common-nav ${sidebar ? "common-nav--sidebar" : ""}`} aria-label="갤러리 바로가기">
+  const [expanded, setExpanded] = useState(false);
+  const menuId = useId();
+  return <div className={`gallery-navigation ${sidebar ? "gallery-navigation--sidebar" : ""} ${expanded ? "is-expanded" : ""}`}><button className="gallery-menu-toggle" aria-expanded={expanded} aria-controls={menuId} onClick={() => setExpanded(value => !value)}>갤러리 메뉴 <span>{expanded ? "접기 −" : "전체 보기 +"}</span></button><nav id={menuId} className={`common-nav ${sidebar ? "common-nav--sidebar" : ""}`} aria-label="갤러리 바로가기">
     {galleryLinks.map(link => <Link href={link.path} scroll key={link.path} aria-current={(pathname === link.path || (link.path === "/scroll-reference" && pathname.startsWith("/scroll-reference/"))) && (link.path !== "/" || homeActive) ? "page" : undefined} onClick={event => {
       if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if(link.path === "/") onHome?.();
+      setExpanded(false);
+      if(link.path === "/motion") onHome?.();
       if(pathname===link.path){
         event.preventDefault();
         window.history.replaceState(window.history.state,"",link.path);
         window.scrollTo({top:0,left:0,behavior:"instant"});
       }
     }}>{link.title}</Link>)}
-  </nav>;
+  </nav></div>;
 }
+
 
 
 
