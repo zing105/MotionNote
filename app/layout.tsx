@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import GalleryShell from "../components/gallery-shell";
 
 export const metadata: Metadata = {
   title: "모션 노트 — 인터랙션 갤러리",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="ko"><body>{children}</body></html>;
+  return <html lang="ko"><body><GalleryShell>{children}</GalleryShell></body></html>;
 }
