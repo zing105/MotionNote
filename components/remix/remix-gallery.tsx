@@ -1,0 +1,14 @@
+"use client";
+import GalleryNav from "../gallery-nav";
+import DemoViewport from "../demo-viewport";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import {useState} from "react";
+import {ReduceMotionContext} from "../labs/use-reduced";
+const loading=()=> <p className="scene-loading" role="status">새로운 해석을 준비하고 있어요…</p>;
+const Magnetic=dynamic(()=>import("./magnetic"),{ssr:false,loading});
+const Proximity=dynamic(()=>import("./proximity"),{ssr:false,loading});
+const Velocity=dynamic(()=>import("./velocity"),{ssr:false,loading});
+const Bento=dynamic(()=>import("./bento"),{ssr:false,loading});
+const entries=[{title:"끌리는 초대장",en:"MAGNETIC BUTTON",source:"https://codepen.io/GreenSock/pen/azmKBBJ"},{title:"감각의 표본실",en:"PROXIMITY SCALE GRID",source:"https://codepen.io/GreenSock/pen/zxKyeEm"},{title:"속도의 편집",en:"VELOCITY SKEW",source:"https://codepen.io/GreenSock/pen/eYpGLYL"},{title:"사진, 하나의 장면",en:"BENTO / CONTACT SHEET",source:"https://codepen.io/GreenSock/pen/vYMzKZx"},{title:"사물의 디테일",en:"BENTO / COLLECTION",source:"https://codepen.io/GreenSock/pen/vYMzKZx"},{title:"오늘의 메인 무대",en:"BENTO / LIVE STAGE",source:"https://codepen.io/GreenSock/pen/vYMzKZx"}];
+export default function RemixGallery(){const [selected,setSelected]=useState(0);const [reduce,setReduce]=useState(false);return <main className="scenes-page remix-gallery"><header className="scenes-header"><Link href="/">← 모션 노트 갤러리</Link><span>STUDY THE SOURCE. MAKE IT YOURS. / VOL. 04</span><span>GSAP REMIX</span></header><GalleryNav/><div className="scenes-intro"><span className="scene-kicker">원본을 읽고, 다른 경험으로</span><h1>패턴은 같아도,<br/>경험은 새롭게<span>.</span></h1><p>세 가지 반응형 인터랙션, 세 가지 스크롤 레이아웃.<br/>실제 GSAP 원본 코드를 살펴보고 우리만의 장면으로 다시 해석했습니다.</p></div><nav className="scene-navigation remix-navigation" aria-label="리믹스 예시 선택">{entries.map((entry,i)=><button key={entry.title} aria-pressed={selected===i} onClick={()=>setSelected(i)}><span>0{i+1} / {i<3?"INPUT":"LAYOUT"}</span><strong>{entry.title}</strong><small>{entry.en}</small></button>)}</nav><div className="scene-titlebar"><div><span>0{selected+1} / {entries[selected].en}</span><h2>{entries[selected].title}</h2></div><label><input type="checkbox" checked={reduce} onChange={e=>setReduce(e.target.checked)}/> 동작 줄이기</label></div><DemoViewport activeKey={selected}><ReduceMotionContext.Provider value={reduce}><div key={selected}>{selected===0?<Magnetic/>:selected===1?<Proximity/>:selected===2?<Velocity/>:<Bento variant={selected===3?'photo':selected===4?'product':'stage'}/>}</div></ReduceMotionContext.Provider></DemoViewport><div className="remix-source"><span>STUDIED, THEN REIMAGINED.</span><a href={entries[selected].source} target="_blank" rel="noreferrer">이 예시의 개별 원본 코드 ↗</a><p>원본의 이미지·폰트·에셋을 불러오지 않습니다. 모든 장면은 로컬 이미지와 CSS로 구성했습니다.</p></div><footer className="scenes-footer"><p>Tab과 Enter로 선택 · 영역 안에서 터치/키보드 스크롤 · 슬라이더로 직접 조절 · 시스템 동작 줄이기 반영</p><Link href="/">기존 라이브러리 비교로 돌아가기 ↗</Link></footer></main>;}

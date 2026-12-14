@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { personalityResult } from '../lib/personality-result.ts';
+assert.equal(personalityResult([null,null,null,null]), null);
+assert.equal(personalityResult([0,0,0,0])?.code, 'ISFJ');
+assert.equal(personalityResult([1,1,1,1])?.code, 'ENTP');
+const codes = new Set();
+for(let n=0;n<16;n++) codes.add(personalityResult([n&1,(n>>1)&1,(n>>2)&1,(n>>3)&1])?.code);
+assert.equal(codes.size,16);
+assert.notEqual(personalityResult([0,0,0,0])?.description,personalityResult([1,0,0,0])?.description);
+console.log('16 outcomes, incomplete state and answer revision passed');

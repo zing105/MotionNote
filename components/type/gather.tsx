@@ -1,0 +1,14 @@
+"use client";
+import TextEditor, {validateLines} from "../text-editor";
+import {animate,stagger} from "animejs";
+import {useEffect,useRef,useState} from "react";
+import {useReduced} from "../labs/use-reduced";
+const defaultSentence="생각이 공간이 된다";
+export default function Gather(){
+ const [content,setContent]=useState(defaultSentence);const [revision,setRevision]=useState(0);
+ return <><TextEditor label="모이는 문장" initialValue={defaultSentence} rows={1} help="1줄, 각 문구는 공백 포함 16글자까지. 앞뒤 공백은 제외합니다." validate={value=>validateLines(value,1,16)} onApply={value=>{setContent(value);setRevision(old=>old+1);}}/><GatherScene key={revision} sentence={content}/></>;
+}
+function GatherScene({sentence}:{sentence:string}){const root=useRef<HTMLDivElement>(null);const animation=useRef<ReturnType<typeof animate>|null>(null);const [status,setStatus]=useState("문장 완성");const reduced=useReduced();
+useEffect(()=>{if(!root.current)return;const letters=root.current.querySelectorAll('.gather-letter');if(!reduced){const instance=animate(letters,{translateZ:[600,0],translateY:[-50,0],rotateY:[85,0],rotateX:[-25,0],opacity:[0,1],delay:stagger(95,{from:'center'}),duration:1300,ease:'outExpo',autoplay:false,onComplete:()=>setStatus('문장 완성')});animation.current=instance;instance.complete();}return()=>{animation.current?.revert();animation.current=null;};},[reduced]);
+function replay(){setStatus(reduced?'문장 완성 · 정지 표시':'깊이에서 글자가 모이는 중');animation.current?.restart();}
+return <section ref={root} className="art-scene gather-scene"><div className="gather-camera"><div className="type-corner">ANIME.JS / STAGGER IN Z <span>LETTERS FIND THEIR PLACE</span></div><div className="gather-grid"/><div className="gather-sentence" style={{"--phrase-length":Array.from(sentence).length} as React.CSSProperties} aria-hidden="true">{Array.from(sentence).map((letter,i)=><span className={`gather-letter ${letter===' '?'gather-space':''}`} key={i}>{letter===' '?'\u00a0':letter}</span>)}</div><div className="gather-baseline"><span>상상에서 문장으로</span><span>ONE LETTER AT A TIME.</span></div></div><div className="scene-control-panel"><div><span className="scene-kicker">ANIME.JS / TRANSLATE Z + STAGGER</span><h3>흩어진 생각이 도착하는 자리.</h3><p>원근 공간의 앞쪽에서 글자들이 순차적으로 모입니다. 깊이·축 회전·시간차가 한 문장으로 수렴하고, 완성 후에는 읽을 수 있게 정지합니다.</p><a href="https://animejs.com/documentation/animation/animatable-properties/css-transforms" target="_blank" rel="noreferrer">Anime.js 공식 문서 ↗</a></div><div><div className="scene-buttons"><button onClick={replay}>문장 모으기 재생 ↗</button><button onClick={()=>{animation.current?.pause();setStatus('현재 위치에서 정지');}}>일시정지</button><button onClick={()=>{animation.current?.complete();setStatus('문장 완성');}}>읽기 좋은 정면</button></div><p className="gather-readable">{sentence}</p><p className="scene-status" role="status">{status}{reduced?' · 동작 줄이기':''}</p><small>문장은 위에 온전히 제공됩니다. 버튼은 Enter·Space로 실행할 수 있습니다.</small></div></div></section>;}
