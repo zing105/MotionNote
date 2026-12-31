@@ -13,6 +13,8 @@ export default function GalleryShell({ children }: { children: React.ReactNode }
   const router = useRouter();
   const [guide, setGuide] = useState(false);
   const content = useRef<HTMLDivElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
+  const sidebarScroll = useRef(0);
   const previousPath = useRef(pathname);
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export default function GalleryShell({ children }: { children: React.ReactNode }
     // Keep the sidebar's own scroll position; only reset the document content.
     const frame = requestAnimationFrame(() => {
       if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (sidebar.current) sidebar.current.scrollTop = sidebarScroll.current;
       content.current?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
@@ -31,11 +34,14 @@ export default function GalleryShell({ children }: { children: React.ReactNode }
   return <GalleryContext.Provider value={{ guide, setGuide }}>
     <div className="workspace-shell">
       <a className="workspace-skip" href="#workspace-content">본문으로 건너뛰기</a>
-      <aside className="sidebar workspace-sidebar" aria-label="모션 노트 메뉴">
+      <aside ref={sidebar} className="sidebar workspace-sidebar" aria-label="모션 노트 메뉴">
         <Link href="/" className="brand"><span className="brand-icon">m<span>↗</span></span>모션 노트<span className="brand-dot">.</span></Link>
         <div className="sidebar-label">WORKSPACE</div>
         <div className="sidebar-menu">
-          <GalleryNav sidebar homeActive={!guide} onNavigate={() => setGuide(false)} />
+          <GalleryNav sidebar homeActive={!guide} onNavigate={() => {
+            sidebarScroll.current = sidebar.current?.scrollTop ?? 0;
+            setGuide(false);
+          }} />
           <button className={pathname === "/motion" && guide ? "nav-item active" : "nav-item"} aria-pressed={pathname === "/motion" && guide} onClick={() => {
             setGuide(true);
             router.push("/motion", { scroll: true });

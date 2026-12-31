@@ -13,3 +13,4 @@
 .choices p{margin-bottom:24px}
 .entry ::selection{background:#c7d9b9;color:#26372c}
 @media(max-width:650px){.entry h1{font-size:clamp(30px,7.8vw,40px);line-height:1.35}.choices{margin-top:32px;gap:16px}.choices>a{min-height:220px}.choices h2{font-size:28px;margin:4px 0 12px}.choices strong{padding-top:20px}.entry>p{font-size:15px}}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr))}.choices>a:nth-child(3){background:#d8e1df}.choices>a:nth-child(3):hover{background:#cad8d3}@media(max-width:800px){.choices{grid-template-columns:1fr}}

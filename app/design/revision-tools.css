@@ -1,0 +1,31 @@
+.revision-tools{padding-top:12px}
+.revision-tools article{border-top:1px solid #b9c5b8;padding:28px 0;margin-top:24px}
+.revision-tools article h3{margin:0 0 12px;font-size:22px}
+.revision-tools .revision-job{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.revision-tools .revision-job-control{align-self:center}
+.revision-tools button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
+.revision-tools .revision-stop{background:#773c2e;color:#fff;border-color:#773c2e}
+.revision-tools .revision-stop:hover{background:#633126}
+.revision-tools label{display:block;margin:12px 0 8px;font-size:14px}
+.revision-tools progress{display:block;width:100%;height:12px;accent-color:#31573f}
+.revision-tools textarea,.revision-tools input:not([type=checkbox]){display:block;box-sizing:border-box;width:100%;padding:12px;border:1px solid #9eae9d;border-radius:6px;background:#fff;color:#26372c;font:inherit;caret-color:#31573f}
+.revision-tools textarea{resize:vertical;min-height:100px;line-height:1.7}
+.revision-tools .revision-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.revision-tools .revision-actions{display:flex;flex-wrap:wrap;gap:10px}
+.revision-tools .revision-result{min-height:28px}
+.revision-tools :is(button,input,textarea):focus-visible{outline:3px solid #31573f;outline-offset:3px}
+.revision-tools button:disabled{opacity:.5;cursor:not-allowed}
+.revision-tools fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;border:0;padding:0;margin:18px 0}
+.revision-tools fieldset legend{font-weight:600;margin-bottom:8px}
+.revision-tools fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;cursor:pointer}
+.revision-tools input[type=checkbox]{width:18px;height:18px;accent-color:#31573f}
+.revision-tools .revision-table-wrap{overflow-x:auto}
+.revision-tools table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+.revision-tools caption{text-align:left;padding:12px 0;color:#506056}
+.revision-tools th,.revision-tools td{padding:14px 12px;border-bottom:1px solid #c4cec0;white-space:nowrap}
+.revision-tools thead{background:#e7eddf}
+.revision-tools tbody th{font-weight:500}
+.revision-tools .revision-sources{font-size:13px}
+.revision-tools .revision-sources a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.revision-tools .revision-job,.revision-tools .revision-fields{grid-template-columns:1fr;gap:12px}.revision-tools th,.revision-tools td{padding:12px 8px;font-size:12px}.revision-tools fieldset{gap:4px 16px}}
+@media(prefers-reduced-motion:reduce){.revision-tools *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

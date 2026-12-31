@@ -1,0 +1,25 @@
+.tidal-page{max-width:1240px;padding-top:32px;color:#253f34}
+.tidal-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:22px 0 30px}
+.tidal-page .tidal-heading h1{font-size:clamp(30px,3.8vw,48px);margin:0;line-height:1.25}
+.tidal-heading p{margin:0;font-size:14px;flex-shrink:0}
+.tidal-stage{height:clamp(340px,45vw,520px);position:relative;isolation:isolate;overflow:hidden;background:#dfe6ce}
+.tidal-layer{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0)}
+.tidal-layer-0{clip-path:inset(0);z-index:2}
+.tidal-art{position:absolute;inset:-6% 0;overflow:hidden}
+.tidal-art svg{width:100%;height:100%;display:block}
+.tidal-word{position:absolute;top:18%;left:7%;font-size:clamp(30px,4.3vw,62px);font-weight:650;line-height:1.18;letter-spacing:-.035em}
+.tidal-caption{position:absolute;bottom:12%;left:7%;right:7%;display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.tidal-caption>span{font-variant-numeric:tabular-nums}
+.tidal-choices{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #b9c5b8}
+.tidal-choices button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:16px 22px;border:0;border-bottom:3px solid transparent;background:transparent;color:#536458;font:inherit;cursor:pointer}
+.tidal-choices button[aria-pressed=true]{border-bottom-color:#31573f;background:#e7eddd;color:#233f2d;font-weight:700}
+.tidal-choices button:hover{background:#e7eddd}
+.tidal-page :is(button,input,summary):focus-visible{outline:3px solid #31573f;outline-offset:4px}
+.tidal-foot{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:12px 0 36px;font-size:14px}
+.tidal-foot p{min-height:26px;margin:0}
+.tidal-foot label{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;cursor:pointer}
+.tidal-foot input{width:18px;height:18px;accent-color:#31573f}
+.tidal-notes{border-top:1px solid #b9c5b8;padding-top:18px;max-width:76ch}
+.tidal-notes summary{cursor:pointer;min-height:44px;font-weight:600}
+.tidal-notes a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){.tidal-heading{display:block;margin-top:12px}.tidal-heading p{margin-top:16px}.tidal-stage{height:400px}.tidal-word{font-size:35px;top:20%}.tidal-choices button{padding:12px 8px;min-height:64px;font-size:14px}.tidal-choices svg{width:16px}.tidal-foot{display:block}.tidal-foot p{margin:16px 0 8px}.tidal-art svg{width:145%;margin-left:-20%}}
